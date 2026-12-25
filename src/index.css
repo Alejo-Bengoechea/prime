@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  /* Estos valores se comprueban en accents.test.ts. */
+  --color-bg: #0c0d0e;
+  --color-surface: #151719;
+  --color-raised: #1f2225;
+  --color-line: #2b2f32;
+  --color-text: #f2f4f3;
+  --color-muted: #a5abae;
+  --color-faint: #878e92;
+  --color-danger: #ff8f8f;
+
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-slab: 24px;
+  --breakpoint-desk: 60rem;
+}
+
+/* Los pone la app según el color elegido en Settings. */
+@theme inline {
+  --color-accent: var(--accent-fill);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+}
+
+:root {
+  color-scheme: dark;
+  --accent-fill: #c8f13c;
+  --accent-ink: #12160a;
+  --accent-text: #c8f13c;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 58px;
+  /* Alto del teclado en pantalla. Lo actualiza useKeyboardInset. */
+  --kb: 0px;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding: calc(var(--safe-top) + 150px) 0 calc(var(--nav-h) + var(--kb) + 24px);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: 16px;
+    line-height: 1.4;
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  [role='button'],
+  a {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  /* Menos de 16 px hace que iOS amplíe la página al enfocar. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent-fill) 40%, transparent);
+  }
+}
+
+/* Una sola familia; el ancho de la letra marca la jerarquía. */
+@utility display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@utility heading {
+  font-stretch: 114%;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Hojas (dialog) ---------- */
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100dvh - var(--kb) - var(--safe-top) - 28px);
+  margin: auto auto var(--kb);
+  border: 0;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: var(--radius-slab) var(--radius-slab) 0 0;
+  overflow: hidden;
+  outline: none;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 160ms ease-out;
+}
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.62);
+  transition: opacity 200ms ease-out;
+}
+@starting-style {
+  .sheet[open] {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (min-width: 60rem) {
+  .sheet {
+    margin: auto;
+    border-radius: var(--radius-slab);
+    max-height: min(760px, calc(100dvh - 64px));
+  }
+}
+
+/* ---------- Serie completada ---------- */
+@keyframes tick {
+  0% {
+    transform: scale(0.72);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.tick-in {
+  animation: tick 240ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

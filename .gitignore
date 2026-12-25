@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-e2e/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+
+# Secretos y datos personales: nunca en Git
+.env
+.env.*
+!.env.example
+/backups/
+*.prime-backup.json
+
+# Configuración local de cada máquina
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
